@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мои подписки</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Onest:wght@400;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<main class="page">
+  <header class="hero"><h1 aria-label="Мои подписки"><span aria-hidden="true"><b>м</b><b>о</b><b>и</b></span> <span aria-hidden="true"><b>п</b><b>о</b><b>д</b><b>п</b><b>и</b><b>с</b><b>к</b><b>и</b></span></h1><i aria-hidden="true">🎀</i></header>
+
+  <section id="auth" hidden>
+    <div class="hello"><p class="bubble">Опять всё потратила? Заходи ко мне, я помогу тебе экономить деньги!</p><img src="/img/panther-cut.png" alt="Пантера в розовых бигуди"></div>
+    <div class="tabs">
+      <button type="button" class="pill" data-mode="login">Вход</button>
+      <button type="button" class="pill" data-mode="register">Регистрация</button>
+    </div>
+    <form id="form" class="card">
+      <label>Логин
+        <input name="login" autocomplete="username" autocapitalize="none" required minlength="3" maxlength="32">
+      </label>
+      <label>Пароль
+        <input name="password" type="password" required minlength="8" maxlength="128">
+      </label>
+      <label id="repeat">Повторите пароль
+        <input name="repeat" type="password" autocomplete="new-password">
+      </label>
+      <label class="check"><input type="checkbox" id="show">Показать пароль</label>
+      <p id="error" role="alert"></p>
+      <button class="submit" id="submit"></button>
+    </form>
+  </section>
+
+  <section id="home" hidden>
+    <nav></nav>
+    <div id="view" aria-live="polite"></div>
+    <div class="tools">
+      <button type="button" class="pill" id="theme">Тема</button>
+      <button type="button" class="pill" id="logout">Выйти</button>
+    </div>
+    <footer aria-hidden="true"></footer>
+  </section>
+  <dialog id="edit">
+    <form id="subform" class="card">
+      <h2 id="edit-title"></h2>
+      <label>Название<input name="name" required maxlength="120"></label>
+      <label>Сумма<input name="amount" type="number" min="0.01" max="10000000" step="0.01" required></label>
+      <label>Валюта<select name="currency"><option>RUB</option><option>USD</option><option>EUR</option></select></label>
+      <label>Категория<select name="category"><option>Развлечения</option><option>Работа</option><option>Связь</option><option>Облако</option><option>Бизнес</option><option>Другое</option></select></label>
+      <label>Период<select name="period_months"><option value="1">Ежемесячно</option><option value="3">Раз в квартал</option><option value="12">Ежегодно</option></select></label>
+      <label>Первое списание<input name="start" type="date" min="2000-01-01" max="2100-12-31" required></label>
+      <label class="check"><input name="last_day" type="checkbox">В последний день месяца</label>
+      <label>Напомнить за, дней<input name="remind_days" type="number" min="0" max="30" required></label>
+      <p class="err" role="alert"></p>
+      <button class="submit">Сохранить</button>
+      <button type="button" class="pill" id="cancel">Отмена</button>
+    </form>
+  </dialog>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: subscriptions
+      POSTGRES_USER: subs
+      POSTGRES_PASSWORD: subs
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U subs -d subscriptions"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://subs:subs@db:5432/subscriptions
+      SECRET_KEY: ${SECRET_KEY:-dev-only-secret-change-me-0123456789}
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  postgres_data:
