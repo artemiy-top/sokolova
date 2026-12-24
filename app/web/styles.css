@@ -45,7 +45,8 @@ input[type=checkbox]{accent-color:var(--hot)}
 .stat b{font:700 20px Comfortaa,system-ui;overflow-wrap:anywhere}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+td:last-child{white-space:nowrap}
 th{background:var(--soft);font-size:13px}
 tbody tr:hover{background:#ff69b422}
 .sort{background:none;border:0;padding:0;font-weight:600}
@@ -75,6 +76,8 @@ dialog{border:0;padding:0;background:none;color:var(--text);width:min(420px,94vw
 dialog::backdrop{background:#020202aa}
 footer{margin-top:24px;height:110px;border-radius:28px;background:url(/img/leopard.png) 0/480px}
 @media(max-width:640px){
+.chart{gap:3px}.chart span{font-size:9px;writing-mode:vertical-rl;transform:rotate(180deg);align-self:center;height:30px}
+#view[data-tab=subs] th:not(:has(.sort)){display:none}
 #view[data-tab=subs] thead tr{display:flex;flex-wrap:wrap}
 #view[data-tab=subs] tbody tr{display:block;padding:8px 0;border-bottom:2px solid var(--pink)}
 #view[data-tab=subs] td{display:flex;justify-content:space-between;gap:10px;border:0;padding:3px 0}
